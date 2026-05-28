@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sorry Buggu 💖</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Comic Sans MS', cursive;
+    }
+
+    body{
+      overflow:hidden;
+      background: linear-gradient(135deg,#ffb6d9,#ffcce6,#ffd6eb);
+      height:100vh;
+    }
+
+    .page{
+      width:100%;
+      height:100vh;
+      display:none;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      padding:20px;
+      position:absolute;
+      top:0;
+      left:0;
+    }
+
+    .active{
+      display:flex;
+    }
+
+    h1{
+      color:#ff1493;
+      font-size:3rem;
+      margin-bottom:20px;
+      text-shadow:2px 2px white;
+    }
+
+    p{
+      color:#b30059;
+      font-size:1.3rem;
+      max-width:800px;
+      line-height:1.8;
+      margin-bottom:20px;
+    }
+
+    button{
+      padding:14px 28px;
+      border:none;
+      border-radius:40px;
+      background:#ff1493;
+      color:white;
+      font-size:1.1rem;
+      cursor:pointer;
+      margin:10px;
+      transition:0.3s;
+      box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    button:hover{
+      transform:scale(1.08);
+      background:#ff69b4;
+    }
+
+    .cute{
+      font-size:100px;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce{
+      0%,100%{
+        transform:translateY(0);
+      }
+      50%{
+        transform:translateY(-15px);
+      }
+    }
+
+    .heart{
+      position:absolute;
+      color:#ff1493;
+      font-size:25px;
+      animation: float 8s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0);
+      }
+      100%{
+        transform:translateY(-10vh) scale(1.5);
+      }
+    }
+
+    textarea{
+      width:320px;
+      height:120px;
+      border:none;
+      border-radius:20px;
+      padding:15px;
+      font-size:1rem;
+      outline:none;
+      resize:none;
+      margin-top:15px;
+    }
+
+    .rose{
+      position:absolute;
+      font-size:30px;
+      opacity:0.8;
+    }
+
+    .popup{
+      position:fixed;
+      background:white;
+      color:#ff1493;
+      padding:15px 25px;
+      border-radius:20px;
+      font-size:1.2rem;
+      box-shadow:0 0 20px rgba(0,0,0,0.2);
+      display:none;
+      z-index:999;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="popup" id="popup">
+  plsss aisa mat kro meri jaan 🥺💖
+</div>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="cute">🐻💖</div>
+
+  <h1>Sorryy Buggu 🌸</h1>
+
+  <p>
+    Mujhse galti ho gayi... <br>
+    Please maaf kar do na meri jaan 💕
+  </p>
+
+  <button onclick="nextPage(2)">
+    Maaf Kiya 💖
+  </button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+
+  <div class="cute">🐰🌸</div>
+
+  <h1>Pakka Na? 🥺</h1>
+
+  <p>
+    Sachii maaf kar diya? 💕
+  </p>
+
+  <div>
+    <button onclick="showPopup()">
+      No 😭
+    </button>
+
+    <button onclick="nextPage(3)">
+      Kr Diya Maaf 💖
+    </button>
+  </div>
+
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+
+  <div class="cute">💖🐻💖</div>
+
+  <h1>I'm Sorry Finally 🌸</h1>
+
+  <p>
+    I don't want you to overthink <br><br>
+
+    I don't want you to feel sad not just about me for anything <br><br>
+
+    I just want youh and your smile always 💖 <br><br>
+
+    I will give my entire life to you to make u happy make u feel special always 🌸 <br><br>
+
+    Sometimes i do some stupid things but i am sorry i will try this won't happen again 💕 <br><br>
+
+    At the end of the day <br><br>
+
+    I LOVEEE YOUHHH MERI BUGGU 💖 <br>
+    and you are only mine and i am only yours 🌸 <br><br>
+
+    Hope we will be together forever don't leave me and i will not let you go 💞 <br><br>
+
+    Misssuh and loveuh you cutie 🥺💖
+  </p>
+
+  <h2 style="color:#ff1493;margin-top:20px;">
+    Write a message for me 💌
+  </h2>
+
+  <textarea id="message" placeholder="Write here cutie..."></textarea>
+
+  <br>
+
+  <button onclick="sendMessage()">
+    Send Message 💖
+  </button>
+
+</div>
+
+<script>
+
+  // Floating Hearts
+  function createHeart(){
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💖';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+      heart.remove();
+    },10000);
+  }
+
+  setInterval(createHeart,300);
+
+  // Roses
+  for(let i=0;i<25;i++){
+    const rose = document.createElement('div');
+    rose.classList.add('rose');
+    rose.innerHTML='🌹';
+
+    rose.style.left=Math.random()*100+'vw';
+    rose.style.top=Math.random()*100+'vh';
+
+    document.body.appendChild(rose);
+  }
+
+  // Page Navigation
+  function nextPage(pageNumber){
+
+    document.querySelectorAll('.page').forEach(page=>{
+      page.classList.remove('active');
+    });
+
+    document.getElementById('page'+pageNumber).classList.add('active');
+  }
+
+  // Cute Popup
+  function showPopup(){
+    const popup=document.getElementById('popup');
+
+    popup.style.display='block';
+    popup.style.top='50%';
+    popup.style.left='50%';
+    popup.style.transform='translate(-50%,-50%)';
+
+    setTimeout(()=>{
+      popup.style.display='none';
+    },2500);
+  }
+
+  // Send Message
+  function sendMessage(){
+
+    const msg=document.getElementById('message').value;
+
+    if(msg.trim()===""){
+      alert("Please write something 🥺");
+      return;
+    }
+
+    // Replace with your email
+    const yourEmail = "YOUR_EMAIL@gmail.com";
+
+    window.location.href =
+      `mailto:${yourEmail}?subject=Message From Buggu 💖&body=${encodeURIComponent(msg)}`;
+
+  }
+
+</script>
+
+</body>
+</html>
